@@ -1,0 +1,18 @@
+\ Model _copy
+\ LP format - for model browsing. Use MPS format to capture full model detail.
+\ Signature: 0x991fc0f1ceb95add
+Minimize
+ 
+Subject To
+ R16: 分钟级储能充电功率[0,0] - 200 储能充电状态[0,0] <= 0
+ R55: 初始电量 = 0
+ R56: 3.2894736842105262e-04 分钟级储能放电功率[0,0]
+   - 0.000296875 分钟级储能充电功率[0,0] - 0.9975 初始电量
+   + 储能容量百分比[0,0] = 0
+Bounds
+ 分钟级储能充电功率[0,0] free
+ 初始电量 free
+ 储能容量百分比[0,0] >= 0.2
+Binaries
+ 储能充电状态[0,0]
+End
